@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Database and local data
+*.sqlite3
+*.db
+DATA/
+
+# Temporary files
+scratch/
+
+# Logs
+*.log
+
+# Editors and system
+.vscode/
+.DS_Store
+Thumbs.db
+# Other projectsAI/
+AI/
+AI/
+AI/
+AI/

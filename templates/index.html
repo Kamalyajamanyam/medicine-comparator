@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCompare | Medicine Information & Evidence Comparator</title>
+    <meta name="description" content="Evidence-based healthcare platform for exploring and comparing medicines by active ingredient, strength, manufacturer, and price.">
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar-header">
+        <div class="container nav-container">
+            <a href="/" class="brand-logo">
+                <div class="logo-icon-wrapper">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L3 7V12C3 17.55 6.84 22.74 12 24C17.16 22.74 21 17.55 21 12V7L12 2Z" fill="#087F8C" fill-opacity="0.15" stroke="#087F8C" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M12 8V16M8 12H16" stroke="#087F8C" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">MedCompare</span>
+                    <span class="brand-subtitle">Medicine Information & Evidence</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#search-section" class="nav-link active">Search</a>
+                <a href="#evidence-section" class="nav-link">Evidence</a>
+                <a href="#comparison-preview" class="nav-link">Compare</a>
+                <a href="#price-preview" class="nav-link">Prices</a>
+                <a href="#about-section" class="nav-link">About</a>
+            </nav>
+
+            <div class="nav-right">
+                <div class="status-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>Evidence-Based</span>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="search-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="kicker-badge">
+                        <span class="kicker-dot"></span>
+                        <span class="kicker-text">MEDICINE INFORMATION PLATFORM</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Understand Your Medicine.<br>
+                        <span class="highlight-text">Compare the Evidence.</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Explore active ingredients, strengths, manufacturers, prices, and documented evidence in one transparent healthcare tool.
+                    </p>
+
+                    <!-- Main Search Interface -->
+                    <div class="search-box-wrapper">
+                        <form id="searchForm" class="search-form" onsubmit="return false;">
+                            <div class="search-input-group">
+                                <div class="search-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                </div>
+                                <input 
+                                    type="text" 
+                                    id="searchInput" 
+                                    class="search-input" 
+                                    placeholder="Search by medicine name, generic name, or active ingredient"
+                                    autocomplete="off"
+                                    aria-label="Search medicine"
+                                >
+                                <button type="button" id="clearSearchBtn" class="clear-btn hidden" aria-label="Clear search">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                                <button type="submit" id="searchBtn" class="btn btn-primary search-btn">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                    <span>Search Medicine</span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Quick Examples -->
+                        <div class="search-examples">
+                            <span class="example-label">Examples:</span>
+                            <button type="button" class="example-link" data-query="Paracetamol">Paracetamol</button>
+                            <span class="dot-separator">•</span>
+                            <button type="button" class="example-link" data-query="Ibuprofen">Ibuprofen</button>
+                            <span class="dot-separator">•</span>
+                            <button type="button" class="example-link" data-query="Amoxicillin">Amoxicillin</button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Search Chips -->
+                    <div class="quick-chips-section">
+                        <span class="chips-title">Explore common medicines:</span>
+                        <div class="chips-grid">
+                            <button type="button" class="chip-btn" data-query="Paracetamol">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087F8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="8" width="18" height="8" rx="4"></rect>
+                                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                                </svg>
+                                <span>Paracetamol</span>
+                            </button>
+                            <button type="button" class="chip-btn" data-query="Ibuprofen">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087F8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="8"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                                </svg>
+                                <span>Ibuprofen</span>
+                            </button>
+                            <button type="button" class="chip-btn" data-query="Amoxicillin">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087F8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10.5 20.5L3.5 13.5C1.5 11.5 1.5 8.5 3.5 6.5C5.5 4.5 8.5 4.5 10.5 6.5L17.5 13.5C19.5 15.5 19.5 18.5 17.5 20.5C15.5 22.5 12.5 22.5 10.5 20.5Z"></path>
+                                    <line x1="7" y1="10" x2="14" y2="17"></line>
+                                </svg>
+                                <span>Amoxicillin</span>
+                            </button>
+                            <button type="button" class="chip-btn" data-query="Cetirizine">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#087F8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="8" width="18" height="8" rx="4"></rect>
+                                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                                </svg>
+                                <span>Cetirizine</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abstract Medical Visualization Graphic -->
+                <div class="hero-visual">
+                    <div class="visual-card-main">
+                        <div class="visual-header">
+                            <div class="visual-badge">
+                                <span class="pulse-dot"></span>
+                                <span>ACTIVE DATA STREAM</span>
+                            </div>
+                            <span class="visual-id">REF: MED-8842</span>
+                        </div>
+
+                        <!-- Molecular & Node Diagram SVG -->
+                        <div class="medical-nodes-graphic">
+                            <svg width="100%" height="220" viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Background grid pattern lines -->
+                                <line x1="20" y1="40" x2="320" y2="40" stroke="#E2EFF4" stroke-width="1" stroke-dasharray="4 4"/>
+                                <line x1="20" y1="110" x2="320" y2="110" stroke="#E2EFF4" stroke-width="1" stroke-dasharray="4 4"/>
+                                <line x1="20" y1="180" x2="320" y2="180" stroke="#E2EFF4" stroke-width="1" stroke-dasharray="4 4"/>
+
+                                <!-- Connection lines -->
+                                <path d="M60 110 L130 60 L210 160 L280 110" stroke="#087F8C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M130 60 L210 60" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 4"/>
+                                <path d="M60 110 L130 160 L210 160" stroke="#16A085" stroke-width="2" stroke-dasharray="2 2"/>
+
+                                <!-- Nodes -->
+                                <!-- Node 1: Medicine -->
+                                <circle cx="60" cy="110" r="22" fill="#FFFFFF" stroke="#087F8C" stroke-width="3"/>
+                                <path d="M53 110 H67 M60 103 V117" stroke="#087F8C" stroke-width="2" stroke-linecap="round"/>
+
+                                <!-- Node 2: Active Ingredient -->
+                                <circle cx="130" cy="60" r="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+                                <circle cx="130" cy="60" r="6" fill="#2563EB"/>
+
+                                <!-- Node 3: Evidence Source -->
+                                <circle cx="210" cy="160" r="20" fill="#FFFFFF" stroke="#16A085" stroke-width="3"/>
+                                <polyline points="204 160 208 164 216 156" stroke="#16A085" stroke-width="2.5" stroke-linecap="round"/>
+
+                                <!-- Node 4: Verified Comparison -->
+                                <circle cx="280" cy="110" r="24" fill="#087F8C" stroke="#E2EFF4" stroke-width="4"/>
+                                <path d="M272 110 L277 115 L288 104" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <!-- Data summary pill row -->
+                        <div class="visual-footer-pills">
+                            <div class="visual-pill">
+                                <span class="pill-label">Active Ingredient</span>
+                                <span class="pill-val">Identified</span>
+                            </div>
+                            <div class="visual-pill">
+                                <span class="pill-label">Verification</span>
+                                <span class="pill-val accent">100% Traceable</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Results Section -->
+        <section class="results-section" id="results-section">
+            <div class="container">
+                <div class="section-header results-header">
+                    <div>
+                        <span class="section-kicker">DATABASE QUERY</span>
+                        <h2 class="section-title">Medicine Results</h2>
+                    </div>
+                    <div id="resultsCountBadge" class="results-count-badge hidden">
+                        <span id="resultsCountText">Found 0 medicines</span>
+                    </div>
+                </div>
+
+                <!-- Initial Prompt / Default State -->
+                <div id="initialState" class="state-card initial-card">
+                    <div class="state-icon-wrapper">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#087F8C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <h3 class="state-title">Search for a Medicine</h3>
+                    <p class="state-desc">Enter a brand name, generic name, or active ingredient above to inspect verified medical records.</p>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="state-card loading-card hidden">
+                    <div class="spinner"></div>
+                    <h3 class="state-title">Searching medicine information...</h3>
+                    <p class="state-desc">Querying verified database records for active ingredients and characteristics.</p>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="state-card empty-card hidden">
+                    <div class="state-icon-wrapper warning">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <h3 class="state-title">No matching medicines found</h3>
+                    <p class="state-desc">We couldn't find any results for your query. Try searching another medicine name, generic name, or active ingredient like <strong class="text-link" onclick="quickSearch('Paracetamol')">Paracetamol</strong>.</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="errorState" class="state-card error-card hidden">
+                    <div class="state-icon-wrapper error">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <h3 class="state-title">Medicine search is temporarily unavailable</h3>
+                    <p class="state-desc" id="errorMessageText">Please make sure the application server is running and try again.</p>
+                </div>
+
+                <!-- Results Grid Container -->
+                <div id="resultsGrid" class="results-grid hidden"></div>
+            </div>
+        </section>
+
+        <!-- Trust / Evidence Section -->
+        <section class="evidence-section" id="evidence-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-kicker">EVIDENCE ARCHITECTURE</span>
+                    <h2 class="section-title">Information you can trace.</h2>
+                    <p class="section-subtitle">
+                        MedCompare organizes medicine information around documented data and identifiable sources.
+                    </p>
+                </div>
+
+                <!-- 3 Pillars Grid -->
+                <div class="evidence-grid">
+                    <div class="evidence-card">
+                        <div class="card-num">01</div>
+                        <div class="card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#087F8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <line x1="12" y1="3" x2="12" y2="21"></line>
+                                <path d="M16 8L8 16"></path>
+                            </svg>
+                        </div>
+                        <h3 class="evidence-card-title">ACTIVE INGREDIENT</h3>
+                        <p class="evidence-card-desc">
+                            Identify the exact active ingredient, strength, and dosage form to confirm pharmacological equivalence.
+                        </p>
+                    </div>
+
+                    <div class="evidence-card">
+                        <div class="card-num">02</div>
+                        <div class="card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                            </svg>
+                        </div>
+                        <h3 class="evidence-card-title">PRICE TRANSPARENCY</h3>
+                        <p class="evidence-card-desc">
+                            Compare documented medicine prices and understand potential financial differences across manufacturers.
+                        </p>
+                    </div>
+
+                    <div class="evidence-card">
+                        <div class="card-num">03</div>
+                        <div class="card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16A085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <polyline points="9 15 11 17 15 13"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="evidence-card-title">EVIDENCE SOURCES</h3>
+                        <p class="evidence-card-desc">
+                            Review documented sources supporting medicine information, regulatory filings, and active ingredient data.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Evidence Verification Flow Diagram -->
+                <div class="flow-container">
+                    <div class="flow-header">
+                        <h4 class="flow-title">Verification Chain</h4>
+                        <span class="flow-badge">Traceable Pipeline</span>
+                    </div>
+
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="step-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg>
+                            </div>
+                            <span class="step-label">Medicine Information</span>
+                        </div>
+                        <div class="flow-arrow">→</div>
+
+                        <div class="flow-step">
+                            <div class="step-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                            </div>
+                            <span class="step-label">Verified Source</span>
+                        </div>
+                        <div class="flow-arrow">→</div>
+
+                        <div class="flow-step">
+                            <div class="step-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9 11 12 14 22 4"></polyline>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                                </svg>
+                            </div>
+                            <span class="step-label">Evidence Record</span>
+                        </div>
+                        <div class="flow-arrow">→</div>
+
+                        <div class="flow-step active">
+                            <div class="step-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                                </svg>
+                            </div>
+                            <span class="step-label">Transparent Comparison</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Comparison Preview Section -->
+        <section class="preview-section" id="comparison-preview">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">FEATURE PREVIEW</span>
+                    <h2 class="section-title">Compare what matters.</h2>
+                    <p class="section-subtitle">
+                        A neutral, evidence-aligned framework for side-by-side medicine comparison.
+                    </p>
+                </div>
+
+                <div class="preview-card">
+                    <div class="preview-card-header">
+                        <div class="preview-badge">Comparison Preview</div>
+                        <span class="preview-note">Compare documented characteristics. No medical recommendations.</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Characteristic</th>
+                                    <th>
+                                        <div class="table-brand-col">
+                                            <span class="med-type-tag brand">Brand Medicine</span>
+                                            <strong>Sample Brand</strong>
+                                        </div>
+                                    </th>
+                                    <th>
+                                        <div class="table-generic-col">
+                                            <span class="med-type-tag generic">Generic Equivalent</span>
+                                            <strong>Paracetamol Generic</strong>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="prop-name">Active Ingredient</span></td>
+                                    <td><span class="match-check">✓ Paracetamol</span></td>
+                                    <td><span class="match-check">✓ Paracetamol</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="prop-name">Strength</span></td>
+                                    <td><span class="metric-val">500 mg</span></td>
+                                    <td><span class="metric-val">500 mg</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="prop-name">Dosage Form</span></td>
+                                    <td><span class="metric-val">Tablet</span></td>
+                                    <td><span class="metric-val">Tablet</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="prop-name">Manufacturer</span></td>
+                                    <td>Sample Manufacturer</td>
+                                    <td>Generic Pharma Ltd.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="prop-name">Documented Price</span></td>
+                                    <td><span class="price-val">₹120</span></td>
+                                    <td><span class="price-val green">₹65</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="prop-name">Evidence Sources</span></td>
+                                    <td><span class="badge-source">3 sources</span></td>
+                                    <td><span class="badge-source">4 sources</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Price Preview Section -->
+        <section class="price-section" id="price-preview">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">PRICING TRANSPARENCY</span>
+                    <h2 class="section-title">See price differences clearly.</h2>
+                    <p class="section-subtitle">
+                        Inspect documented price variations across equivalent active ingredients.
+                    </p>
+                </div>
+
+                <div class="price-grid">
+                    <div class="price-card brand-card">
+                        <span class="price-card-label">Brand Medicine</span>
+                        <div class="price-amount">₹120</div>
+                        <p class="price-desc">Documented retail price for sample brand formulation.</p>
+                        <div class="price-meta">Strength: 500 mg • 10 Tablets</div>
+                    </div>
+
+                    <div class="price-card generic-card">
+                        <span class="price-card-label highlight">Generic Medicine</span>
+                        <div class="price-amount green">₹65</div>
+                        <p class="price-desc">Documented price for bioequivalent generic formulation.</p>
+                        <div class="price-meta">Strength: 500 mg • 10 Tablets</div>
+                    </div>
+
+                    <div class="price-card diff-card">
+                        <span class="price-card-label accent">Documented Difference</span>
+                        <div class="price-amount primary">₹55</div>
+                        <span class="savings-pill">45% Potential Difference</span>
+                        <p class="price-desc">Documented price gap between brand and generic options.</p>
+                    </div>
+                </div>
+
+                <p class="price-disclaimer-note">
+                    * Price data shown is for demonstration of the upcoming price comparison module based on documented market datasets.
+                </p>
+            </div>
+        </section>
+
+        <!-- Medical Disclaimer Section -->
+        <section class="disclaimer-section" id="about-section">
+            <div class="container">
+                <div class="disclaimer-box">
+                    <div class="disclaimer-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#087F8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <div class="disclaimer-content">
+                        <h4 class="disclaimer-title">Medical Information & Educational Disclaimer</h4>
+                        <p class="disclaimer-text">
+                            MedCompare provides educational and informational comparisons based on available documented data. It does not provide medical advice, diagnose conditions, or recommend starting, stopping, or switching medicines. Consult a qualified healthcare professional before making medication decisions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Medicine Detail Modal -->
+    <div id="medicineModal" class="modal-overlay hidden" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-labelledby="modalBrandName">
+            <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Close modal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="modal-header">
+                <span class="med-type-tag">MEDICINE SPECIFICATION</span>
+                <h3 id="modalBrandName" class="modal-title">Sample Brand</h3>
+                <p id="modalGenericName" class="modal-subtitle">Paracetamol</p>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-detail-row">
+                    <span class="detail-label">Active Ingredient</span>
+                    <strong id="modalActiveIngredient" class="detail-value text-teal">Paracetamol</strong>
+                </div>
+                <div class="modal-detail-row">
+                    <span class="detail-label">Strength</span>
+                    <span id="modalStrength" class="badge badge-strength">500 mg</span>
+                </div>
+                <div class="modal-detail-row">
+                    <span class="detail-label">Dosage Form</span>
+                    <span id="modalDosageForm" class="badge badge-form">Tablet</span>
+                </div>
+                <div class="modal-detail-row">
+                    <span class="detail-label">Manufacturer</span>
+                    <strong id="modalManufacturer" class="detail-value">Sample Manufacturer</strong>
+                </div>
+                <div class="modal-detail-row">
+                    <span class="detail-label">System Record ID</span>
+                    <span id="modalRecordId" class="detail-value text-muted">#1</span>
+                </div>
+                <div class="modal-detail-row">
+                    <span class="detail-label">Created At</span>
+                    <span id="modalCreatedAt" class="detail-value text-muted">2026-09-29</span>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="modal-status-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A085" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>Verified Database Record</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo-icon-wrapper">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L3 7V12C3 17.55 6.84 22.74 12 24C17.16 22.74 21 17.55 21 12V7L12 2Z" fill="#087F8C" fill-opacity="0.2" stroke="#087F8C" stroke-width="2"/>
+                        <path d="M12 8V16M8 12H16" stroke="#087F8C" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span class="footer-title">MedCompare</span>
+                <p class="footer-desc">Evidence-based medicine information and comparison platform.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#search-section">Medicine Search</a>
+                <a href="#comparison-preview">Compare</a>
+                <a href="#price-preview">Prices</a>
+                <a href="#evidence-section">Evidence</a>
+                <a href="#about-section">About</a>
+            </div>
+
+            <div class="footer-bottom">
+                <span class="footer-tagline">Designed for transparent healthcare information.</span>
+                <span class="footer-copy">© 2026 MedCompare. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript File -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
